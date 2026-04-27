@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>订单记录 Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>订单记录 Demo</h1>
+        <p>客户、产品、下单、查单</p>
+      </div>
+      <button id="refreshBtn" type="button">刷新数据</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel-title">
+          <h2>客户管理</h2>
+        </div>
+        <form id="customerForm" class="form-grid">
+          <label>
+            客户名
+            <input name="name" required placeholder="张三" />
+          </label>
+          <label>
+            电话
+            <input name="phone" required placeholder="13800000000" />
+          </label>
+          <label class="span-2">
+            地址
+            <input name="address" required placeholder="浙江省杭州市..." />
+          </label>
+          <button type="submit">新建客户</button>
+        </form>
+        <div id="customerList" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>产品管理</h2>
+        </div>
+        <form id="productForm" class="form-grid">
+          <label>
+            产品名称
+            <input name="name" required placeholder="牛津纺衬衫" />
+          </label>
+          <label>
+            单价
+            <input name="price" type="number" min="0" step="0.01" placeholder="可不填" />
+          </label>
+          <button type="submit">新建产品</button>
+        </form>
+
+        <form id="skuForm" class="form-grid sku-form">
+          <label>
+            产品
+            <select name="product_id" required></select>
+          </label>
+          <label>
+            颜色
+            <input name="color" required placeholder="白色" />
+          </label>
+          <label>
+            尺码
+            <input name="size" required placeholder="M" />
+          </label>
+          <button type="submit">新建规格</button>
+        </form>
+        <div id="productList" class="list"></div>
+      </section>
+
+      <section class="panel order-panel">
+        <div class="panel-title">
+          <h2>创建订单</h2>
+        </div>
+        <form id="orderForm">
+          <div class="form-grid">
+            <label>
+              客户
+              <select id="orderCustomer" required></select>
+            </label>
+            <label>
+              产品
+              <select id="orderProduct" required></select>
+            </label>
+            <label>
+              颜色
+              <select id="orderColor" required></select>
+            </label>
+          </div>
+          <div id="sizeInputs" class="size-grid"></div>
+          <button type="submit">提交订单</button>
+        </form>
+      </section>
+
+      <section class="panel orders">
+        <div class="panel-title">
+          <h2>订单列表</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>客户名</th>
+                <th>产品</th>
+                <th>颜色</th>
+                <th>尺码分布</th>
+                <th>总数量</th>
+                <th>时间</th>
+              </tr>
+            </thead>
+            <tbody id="orderTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
